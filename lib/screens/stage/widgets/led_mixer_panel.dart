@@ -5,6 +5,7 @@ import 'package:mobile_app/model/stage/effects/stage_analog_strip_effects.dart';
 import 'package:mobile_app/screens/stage/widgets/led_mixer_channel.dart';
 import 'package:mobile_app/utils/app_colors.dart';
 import 'package:mobile_app/widgets/dual_color_picker.dart';
+import 'package:mobile_app/widgets/text_slider.dart';
 
 class LedMixerPanel extends StatefulWidget {
   final List<StageStripData<StageAddresableStripEffects>> addresableDataStrips;
@@ -14,6 +15,8 @@ class LedMixerPanel extends StatefulWidget {
   final Function(int, StageAnalogStripEffects) onChangedAnalogEffect;
   final Function(int, double) onChangedSlider;
   final Function(int, double) endChangedSlider;
+  final Function(int, double) onChangedSpeed;
+  final Function(int, double) endChangedSpeed;
   final Function(int, Color) onChangedColor1;
   final Function(int, Color) endChangedColor1;
   final Function(int, Color) onChangedColor2;
@@ -26,6 +29,8 @@ class LedMixerPanel extends StatefulWidget {
     required this.onChangedAnalogEffect,
     required this.onChangedSlider,
     required this.endChangedSlider,
+    required this.onChangedSpeed,
+    required this.endChangedSpeed,
     required this.onChangedColor1,
     required this.endChangedColor1,
     required this.onChangedColor2,
@@ -41,6 +46,7 @@ class LedMixerPanel extends StatefulWidget {
 class _LedMixerPanelState extends State<LedMixerPanel> {
 
   late List<int> _channelBrightness;
+  late List<int> _channelSpeed;
   final List<bool> _channelSelected = List.generate(4, (index) => false);
   late List<StageAnalogStripEffects> _analogEffects;
   late List<StageAddresableStripEffects> _addresableEffects;
@@ -62,6 +68,9 @@ class _LedMixerPanelState extends State<LedMixerPanel> {
 
     _channelBrightness = widget.addresableDataStrips.map((s) => s.brightness).toList() + 
                       widget.analogDataStrips.map((s) => s.brightness).toList();
+
+    _channelSpeed = widget.addresableDataStrips.map((s) => s.speedEffect).toList() +
+        widget.analogDataStrips.map((s) => s.speedEffect).toList();
   }
 
   @override
@@ -84,6 +93,9 @@ class _LedMixerPanelState extends State<LedMixerPanel> {
     
     _channelBrightness = widget.addresableDataStrips.map((s) => s.brightness).toList() + 
                        widget.analogDataStrips.map((s) => s.brightness).toList();
+
+    _channelSpeed = widget.addresableDataStrips.map((s) => s.speedEffect).toList() +
+        widget.analogDataStrips.map((s) => s.speedEffect).toList();
 
   }
 
@@ -131,8 +143,24 @@ class _LedMixerPanelState extends State<LedMixerPanel> {
     widget.onChangedSlider(channelIndex, newValue);
   }
 
+  void _onChangedSpeed(int channelIndex, double newValue) {
+    setState(() {
+      _channelSpeed[channelIndex] = newValue.toInt();
+    });
+    widget.onChangedSpeed(channelIndex, newValue);
+  }
+
+  void _endChangedSpeed(int channelIndex, double newValue) {
+    setState(() {
+      _channelSpeed[channelIndex] = newValue.toInt();
+    });
+    widget.endChangedSpeed(channelIndex, newValue);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final selectedIndex = _channelSelected.indexOf(true);
+
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 12.0),
       padding: const EdgeInsets.all(16.0),
@@ -151,10 +179,25 @@ class _LedMixerPanelState extends State<LedMixerPanel> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            const SizedBox(width: 8),
+            if (_isCurrentEffectSpeedEnabled)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6.0),
+              child: TextVerticalSlider(
+                key: ValueKey('speed'),
+                isHorizontal: true,
+                initialValue: _channelSpeed[selectedIndex].toDouble(),
+                label: 'Speed',
+                maxValue: 100,
+                color: AppColors.yellowButton,
+                onChanged: (value) => _onChangedSpeed(selectedIndex, value),
+                onChangeEnd: (value) => _endChangedSpeed(selectedIndex, value),
+              ),
+            ),
             DualColorPicker(
               paletteHeight: 200.0,
-              initialColor1: _colors1[_channelSelected.indexOf(true)],
-              initialColor2: _colors2[_channelSelected.indexOf(true)],
+              initialColor1: _colors1[selectedIndex],
+              initialColor2: _colors2[selectedIndex],
               onChangedColor1: _onChangedColor1,
               onEndChangedColor1: _endChangedColor1,
               onChangedColor2: _onChangedColor2,
@@ -216,6 +259,19 @@ class _LedMixerPanelState extends State<LedMixerPanel> {
       return _addresableEffects[selectedIndex].needsDualColorPicker();
     } else {
       return _analogEffects[selectedIndex - 2].needsDualColorPicker();
+    }
+  }
+
+  bool get _isCurrentEffectSpeedEnabled {
+    final selectedIndex = _channelSelected.indexOf(true);
+    if (selectedIndex == -1) return false;
+
+    if (selectedIndex < 2) {
+      final effect = _addresableEffects[selectedIndex];
+      return effect == StageAddresableStripEffects.rainbow ||
+          effect == StageAddresableStripEffects.gradient;
+    } else {
+      return false;
     }
   }
 }

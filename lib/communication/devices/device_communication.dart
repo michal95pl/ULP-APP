@@ -132,6 +132,9 @@ abstract class DeviceCommunication<T> {
   Future<void> sendSpeedEffect(int index, int speed) =>
     connection.sendCommand(SendCommandType.writeSpeedEffect.code, <int>[index, speed]);
 
+    Future<void> sendGuaranteedSpeedEffect(int index, int speed) =>
+    connection.sendGuaranteedCommand(SendCommandType.writeSpeedEffect.code, <int>[index, speed]);
+
   /// Send color to the server.
   ///
   /// @param color - color value

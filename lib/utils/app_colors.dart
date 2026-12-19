@@ -17,4 +17,6 @@ class AppColors {
 
   static const Color buttonColor = Colors.cyan;
   static Color sendButtonColor = Colors.blueAccent.shade100;
+
+  static Color yellowButton = Color(0xFFFFC107);
 }

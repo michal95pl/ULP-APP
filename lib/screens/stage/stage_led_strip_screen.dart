@@ -108,6 +108,12 @@ with DevicesListener, RequiresStageConnection {
               endChangedColor2: (channelIndex, newColor) {
                 DeviceManager.instance.stage
                     .sendGuaranteedColor(channelIndex + 4, newColor);
+              }, 
+              onChangedSpeed: (channelIndex, speedEffect) {
+                DeviceManager.instance.stage.sendSpeedEffect(channelIndex, speedEffect.toInt());
+              }, 
+              endChangedSpeed: (channelIndex, speedEffect) {
+                DeviceManager.instance.stage.sendGuaranteedSpeedEffect(channelIndex, speedEffect.toInt());
               },
             ),
           ],

@@ -62,9 +62,6 @@ class StatusStageData {
     return StageStripData<TEffect>(
       brightness: _parseInt0To100(map['brightness'], 100),
       effect: _parseEnum(effectValues, map['effect']),
-      senitivity: _parseInt0To100(map['sensitivity'], 0),
-      treshold: _parseInt0To100(map['threshold'], 0),
-      smoothness: _parseInt0To100(map['smoothness'], 0),
       speedEffect: _parseInt0To100(map['speedEffect'], 0),
       color1: _parseRgb(map['color1']),
       color2: _parseRgb(map['color2']),
@@ -89,10 +86,10 @@ class StatusStageData {
       addressableStrips: parsedAddressable,
       analogStrips: parsedAnalog,
       synchEnabled: statusData['synch'] as bool? ?? false,
-      eqGain: statusData['eqGain'] as int,
-      eqPeakDecay: statusData['eqPeakDecay'] as int,
-      vuGain: statusData['vuGain'] as int,
-      vuPeakDecay: statusData['vuPeakDecay'] as int,
+      eqGain: _parseInt0To100(statusData['eqGain'], 100),
+      eqPeakDecay: _parseInt0To100(statusData['eqPeakDecay'], 100),
+      vuGain: _parseInt0To100(statusData['vuGain'], 100),
+      vuPeakDecay: _parseInt0To100(statusData['vuPeakDecay'], 100),
     );
   }
 }
