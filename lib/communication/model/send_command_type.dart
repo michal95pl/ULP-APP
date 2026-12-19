@@ -16,6 +16,11 @@ enum SendCommandType {
   writeDisplayText('WDT'),
   writeSynch('WSY'),
 
+  writeEQGain('WEG'),
+  writeEQDecay('WED'),
+  writeVUGain('WVG'),
+  writeVUDecay('WVD'),
+
   // Commands to handle the tunnel connection
   writeTunnelConnect('WTC'),
   writeTunnelDisconnect('WTD');

@@ -5,6 +5,7 @@ import 'package:mobile_app/communication/devices_listener.dart';
 import 'package:mobile_app/model/stage/stage_strip_data.dart';
 import 'package:mobile_app/model/stage/effects/stage_addresable_strip_effects.dart';
 import 'package:mobile_app/model/stage/effects/stage_analog_strip_effects.dart';
+import 'package:mobile_app/screens/stage/widgets/dsp_mixer_panel.dart';
 import 'package:mobile_app/screens/stage/widgets/led_mixer_panel.dart';
 import 'package:mobile_app/utils/app_routes.dart';
 import 'package:mobile_app/widgets/bottom_nav.dart';
@@ -49,34 +50,67 @@ with DevicesListener, RequiresStageConnection {
       ),
       bottomNavigationBar: BottomNav(currentRoute: AppRoutes.stageLed, isMobileConnected: DeviceManager.instance.mobile.isConnected, isStageConnected: DeviceManager.instance.stage.isConnected),
       backgroundColor: const Color.fromARGB(255, 40, 53, 87),
-      body: Center(
-        child: LedMixerPanel(
-          addresableDataStrips: addresableStrips,
-          analogDataStrips: analogStrips,
-          onChangedAddresableEffect: (channelIndex, newEffect) {
-            DeviceManager.instance.stage.sendGuaranteedEffect(channelIndex, newEffect.index);
-          },
-          onChangedAnalogEffect: (channelIndex, newEffect) {
-            DeviceManager.instance.stage.sendGuaranteedEffect(channelIndex, newEffect.index);
-          },
-          onChangedSlider: (channelIndex, newValue) {
-            DeviceManager.instance.stage.sendBrightness(channelIndex, newValue.toInt());
-          },
-          endChangedSlider: (channelIndex, newValue) {
-            DeviceManager.instance.stage.sendGuaranteedBrightness(channelIndex, newValue.toInt());
-          },
-          onChangedColor1: (channelIndex, newColor) {
-            DeviceManager.instance.stage.sendColor(channelIndex, newColor);
-          },
-          endChangedColor1: (channelIndex, newColor) {
-            DeviceManager.instance.stage.sendGuaranteedColor(channelIndex, newColor);
-          },
-          onChangedColor2: (channelIndex, newColor) {
-            DeviceManager.instance.stage.sendColor(channelIndex + 4, newColor);
-          },
-          endChangedColor2: (channelIndex, newColor) {
-            DeviceManager.instance.stage.sendGuaranteedColor(channelIndex + 4, newColor);
-          },
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.only(bottom: 16.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            DspMixerPanel(
+              eqGain: DeviceManager.instance.lastStageStatus!.eqGain,
+              eqPeakDecay: DeviceManager.instance.lastStageStatus!.eqPeakDecay, 
+              vuGain: DeviceManager.instance.lastStageStatus!.vuGain,
+              vuPeakDecay: DeviceManager.instance.lastStageStatus!.vuPeakDecay, 
+              onChangedEqGain: (v) => DeviceManager.instance.stage.sendEQGain(v.toInt()),
+              onChangedEndEqGain: (v) => DeviceManager.instance.stage.sendGuaranteedEQGain(v.toInt()),
+              onChangedEqDecay: (v) =>
+                  DeviceManager.instance.stage.sendEQDecay(v.toInt()),
+              onChangedEndEqDecay: (v) =>
+                  DeviceManager.instance.stage.sendGuaranteedEQDecay(v.toInt()),
+              onChangedVuGain: (v) =>
+                  DeviceManager.instance.stage.sendVUGain(v.toInt()),
+              onChangedEndVuGain: (v) =>
+                  DeviceManager.instance.stage.sendGuaranteedVUGain(v.toInt()),
+              onChangedVuDecay: (v) =>
+                  DeviceManager.instance.stage.sendVUDecay(v.toInt()),
+              onChangedEndVuDecay: (v) =>
+                  DeviceManager.instance.stage.sendGuaranteedVUDecay(v.toInt()),
+            ),
+            LedMixerPanel(
+              addresableDataStrips: addresableStrips,
+              analogDataStrips: analogStrips,
+              onChangedAddresableEffect: (channelIndex, newEffect) {
+                DeviceManager.instance.stage
+                    .sendGuaranteedEffect(channelIndex, newEffect.index);
+              },
+              onChangedAnalogEffect: (channelIndex, newEffect) {
+                DeviceManager.instance.stage
+                    .sendGuaranteedEffect(channelIndex, newEffect.index);
+              },
+              onChangedSlider: (channelIndex, newValue) {
+                DeviceManager.instance.stage
+                    .sendBrightness(channelIndex, newValue.toInt());
+              },
+              endChangedSlider: (channelIndex, newValue) {
+                DeviceManager.instance.stage
+                    .sendGuaranteedBrightness(channelIndex, newValue.toInt());
+              },
+              onChangedColor1: (channelIndex, newColor) {
+                DeviceManager.instance.stage.sendColor(channelIndex, newColor);
+              },
+              endChangedColor1: (channelIndex, newColor) {
+                DeviceManager.instance.stage
+                    .sendGuaranteedColor(channelIndex, newColor);
+              },
+              onChangedColor2: (channelIndex, newColor) {
+                DeviceManager.instance.stage
+                    .sendColor(channelIndex + 4, newColor);
+              },
+              endChangedColor2: (channelIndex, newColor) {
+                DeviceManager.instance.stage
+                    .sendGuaranteedColor(channelIndex + 4, newColor);
+              },
+            ),
+          ],
         ),
       ),
     );

@@ -74,16 +74,18 @@ class _TextVerticalSliderState extends State<TextVerticalSlider> {
 
 
     if (widget.isHorizontal) {
-      return Column(
+      return Row(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           labelText,
+          const SizedBox(width: 12),
           SizedBox(
             width: 200,
             child: slider,
           ),
         ],
-      ); 
+      );
     } else {
       return Column(
         mainAxisSize: MainAxisSize.min,

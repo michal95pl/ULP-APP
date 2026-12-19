@@ -110,6 +110,7 @@ class SettingsScreenState extends State<SettingsScreen>
   void onStageSynchStateChanged(bool state) {
     super.onStageSynchStateChanged(state);
     debugPrint("[SettingsScreenState] stage synch state changed: $state");
+    setState(() {});
   }
 
   @override
@@ -123,6 +124,7 @@ class SettingsScreenState extends State<SettingsScreen>
   void onMobileSynchStateChanged(bool state) {
     super.onMobileSynchStateChanged(state);
     debugPrint("[SettingsScreenState] mobile synch state changed: $state");
+    setState(() {});
   }
 
   @override
