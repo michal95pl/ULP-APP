@@ -3,16 +3,14 @@ import 'package:mobile_app/model/strip_effects.dart';
 enum StageAddresableStripEffects implements StripEffects {
   color,
   rainbow,
-  gradient;
+  gradient,
+  eq,
+  vu;
 
   @override
-  bool needsDualColorPicker() {
-    switch (this) {
-      case StageAddresableStripEffects.color:
-        return false;
-      case StageAddresableStripEffects.rainbow:
-      case StageAddresableStripEffects.gradient:
-        return true;
-    }
-  }
+  bool needsDualColorPicker() =>
+      this == StageAddresableStripEffects.rainbow ||
+      this == StageAddresableStripEffects.gradient ||
+      this == StageAddresableStripEffects.eq ||
+      this == StageAddresableStripEffects.vu;
 }
