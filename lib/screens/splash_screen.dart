@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_app/data/binds_file.dart';
 import 'package:mobile_app/data/pixel_storage.dart';
 import 'package:mobile_app/data/settings_file.dart';
 import 'package:mobile_app/utils/app_routes.dart';
@@ -40,6 +41,7 @@ class SplashScreenState extends State<SplashScreen> with SingleTickerProviderSta
   Future<void> _loadAppData() async {
     await SettingsFile.openFile('settings.json');
     await PixelStorage.init();
+    await BindsFile.openFile('binds.json');
 
     if (mounted) {
       setState(() {

@@ -19,7 +19,7 @@ class StripMobileData {
 
   factory StripMobileData.getDefaultData() {
     return StripMobileData(
-      brightness: 255,
+      brightness: 100,
       speedEffect: 0,
       effect: MobileStripEffect.color,
       firstColor: const Color.fromARGB(255, 255, 0, 0),

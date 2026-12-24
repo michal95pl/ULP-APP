@@ -2,7 +2,9 @@ import 'package:mobile_app/model/strip_effects.dart';
 
 enum StageAnalogStripEffects implements StripEffects {
   color,
-  rainbow;
+  rainbow,
+  eq,
+  vu;
 
   @override
   bool needsDualColorPicker() {
@@ -10,6 +12,10 @@ enum StageAnalogStripEffects implements StripEffects {
       case StageAnalogStripEffects.color:
         return false;
       case StageAnalogStripEffects.rainbow:
+        return true;
+      case StageAnalogStripEffects.eq:
+        return true;
+      case StageAnalogStripEffects.vu:
         return true;
     }
   }

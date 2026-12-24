@@ -15,11 +15,17 @@ enum SendCommandType {
   writeDisplayFrame('WDF'),
   writeDisplayText('WDT'),
   writeSynch('WSY'),
+  writeDisplayColor('WDC'),
+  writeDisplayTextColor('WDX'),
 
   writeEQGain('WEG'),
   writeEQDecay('WED'),
   writeVUGain('WVG'),
   writeVUDecay('WVD'),
+
+  writeBind('WBD'),
+  writeBindColor('WBC'),
+  writeBindEnable('WBE'),
 
   // Commands to handle the tunnel connection
   writeTunnelConnect('WTC'),

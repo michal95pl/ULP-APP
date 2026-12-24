@@ -9,6 +9,7 @@ class TextVerticalSlider extends StatefulWidget {
   final ValueChanged<double>? onChangeEnd;
   final double step;
   final bool isHorizontal;
+  final double width;
 
   const TextVerticalSlider({
     super.key,
@@ -20,6 +21,7 @@ class TextVerticalSlider extends StatefulWidget {
     this.initialValue = 0.0,
     this.step = 10.0,
     this.isHorizontal = false,
+    this.width = 200,
   });
 
   @override
@@ -81,7 +83,7 @@ class _TextVerticalSliderState extends State<TextVerticalSlider> {
           labelText,
           const SizedBox(width: 12),
           SizedBox(
-            width: 200,
+            width: widget.width,
             child: slider,
           ),
         ],

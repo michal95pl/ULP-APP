@@ -16,6 +16,7 @@ class LedMatrixControlCard extends StatelessWidget {
   final ValueChanged<Color> onColorChanged;
   final ValueChanged<Color> onColorChangeEnd;
   final bool isColorPickerShown;
+  final bool isSynchEnabled;
 
   const LedMatrixControlCard({
     super.key,
@@ -28,10 +29,18 @@ class LedMatrixControlCard extends StatelessWidget {
     required this.onColorChanged,
     required this.onColorChangeEnd,
     this.isColorPickerShown = true,
+    this.isSynchEnabled = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final availableEffects = MobileDisplayEffects.values.where((effect) {
+      if (effect == MobileDisplayEffects.eq && !isSynchEnabled) {
+        return false;
+      }
+      return true;
+    }).toList();
+
     return Card(
       color: AppColors.cardBackgroundColor,
       shape: RoundedRectangleBorder(
@@ -44,13 +53,13 @@ class LedMatrixControlCard extends StatelessWidget {
           Column(children: [
             EffectDropdownButton<MobileDisplayEffects>(
               onChanged: onEffectChanged,
-              currentEffect: currentEffect,
-              effects: MobileDisplayEffects.values,
+              currentEffect: availableEffects.contains(currentEffect)? currentEffect : availableEffects.first,
+              effects: availableEffects,
             ),
             TextVerticalSlider(
               label: 'Brightness',
               color: AppColors.navBarActiveColor,
-              maxValue: 255.0,
+              maxValue: 100.0,
               initialValue: initialBrightness,
               step: 1.0,
               onChanged: onBrightnessChanged,

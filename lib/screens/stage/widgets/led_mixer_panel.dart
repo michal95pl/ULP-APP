@@ -271,7 +271,8 @@ class _LedMixerPanelState extends State<LedMixerPanel> {
       return effect == StageAddresableStripEffects.rainbow ||
           effect == StageAddresableStripEffects.gradient;
     } else {
-      return false;
+      final effect = _analogEffects[selectedIndex - 2];
+      return effect == StageAnalogStripEffects.rainbow;
     }
   }
 }

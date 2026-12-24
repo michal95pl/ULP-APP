@@ -25,7 +25,7 @@ class LedMatrixActionPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(7.0),
+      padding: const EdgeInsets.all(4.0),
       decoration: BoxDecoration(
         color: Colors.black,
         borderRadius: BorderRadius.circular(30),
@@ -45,12 +45,14 @@ class LedMatrixActionPanel extends StatelessWidget {
             icon: Icons.folder_open_outlined,
             label: 'Load',
             onTap: onLoadPattern,
+            iconSize: 23,
           ),
           const SizedBox(width: 5),
           LabeledIconButton(
             icon: Icons.save_outlined,
             label: 'Save',
             onTap: onSavePattern,
+            iconSize: 23,
           ),
           const SizedBox(width: 5),
           LabeledIconButton(
@@ -58,6 +60,7 @@ class LedMatrixActionPanel extends StatelessWidget {
             label: 'Clear',
             color: Colors.redAccent.shade100,
             onTap: onClear,
+            iconSize: 23,
           ),
           const SizedBox(width: 5),
           LabeledIconButton(
@@ -65,6 +68,7 @@ class LedMatrixActionPanel extends StatelessWidget {
             label: 'Send',
             color: AppColors.sendButtonColor,
             onTap: onSend,
+            iconSize: 23,
           ),
           const SizedBox(width: 5),
         ],
@@ -94,14 +98,13 @@ class LedMatrixActionPanel extends StatelessWidget {
                   fraction,
                   style: TextStyle(
                     color: color,
-                    fontSize: 19,
+                    fontSize: 17,
                     fontWeight: FontWeight.bold,
                     letterSpacing: -0.5,
                   ),
                 ),
               ),
             ),
-            const SizedBox(height: 3),
             Text(
               label,
               style: TextStyle(

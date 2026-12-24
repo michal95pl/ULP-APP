@@ -6,6 +6,8 @@ class LabeledIconButton extends StatelessWidget {
   final VoidCallback onTap;
   final Color color;
   final bool isEnabled;
+  final double iconSize;
+  final double labelFontSize;
 
   const LabeledIconButton({
     super.key,
@@ -14,6 +16,8 @@ class LabeledIconButton extends StatelessWidget {
     required this.onTap,
     this.color = Colors.white70,
     this.isEnabled = true,
+    this.iconSize = 28,
+    this.labelFontSize = 10,
   });
 
   @override
@@ -28,13 +32,13 @@ class LabeledIconButton extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: effectiveColor, size: 28),
+            Icon(icon, color: effectiveColor, size: iconSize),
             const SizedBox(height: 3),
             Text(
               label,
               style: TextStyle(
                 color: effectiveColor,
-                fontSize: 10,
+                fontSize: labelFontSize,
                 fontWeight: FontWeight.w500,
               ),
             ),

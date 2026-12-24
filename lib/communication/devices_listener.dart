@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:mobile_app/communication/model/connection_error.dart';
 import 'package:mobile_app/communication/device_manager.dart';
+import 'package:mobile_app/data/binds_file.dart';
 import 'package:mobile_app/model/mobile/data/status_mobile_data.dart';
 import 'package:mobile_app/model/stage/status_stage_data.dart';
 import 'package:mobile_app/screens/settings/settings_screen.dart';
@@ -53,13 +54,28 @@ mixin DevicesListener<T extends StatefulWidget> on State<T> {
     // });
   }
 
+  Future<void> _sendSavedBinds() async {
+  final bindData = BindsFile.readBinds();
+  final mobile = DeviceManager.instance.mobile;
+
+  for (int i = 0; i < bindData.binds.length; i++) {
+    await mobile.sendGuaranteedBind(i, bindData.binds[i].index);
+    await mobile.sendGuaranteedBindColor(i, bindData.bindColors[i]);
+  }
+}
+
   @mustCallSuper
   void onMobileDisplayDataReceived(Uint8List frame) {
     LedMatrixManager.instance.backController.setAllFramesFromBytes(frame);
   }
 
   @mustCallSuper
-  void onMobileConnectionChanged(bool isConnected) {}
+  void onMobileConnectionChanged(bool isConnected) {
+    if (isConnected) {
+      DeviceManager.instance.mobile.sendRequestDisplayFrame(1);
+      _sendSavedBinds();
+    }
+  }
 
   @mustCallSuper
   void onMobileDataReceived(StatusMobileData data) {

@@ -140,6 +140,7 @@ with DevicesListener, RequiresStageConnection {
   void onMobileSynchStateChanged(bool state) {
     super.onMobileSynchStateChanged(state);
     debugPrint("[StageLedStripScreenState] mobile synch state changed: $state");
+    setState(() {});
   }
 
   @override
@@ -152,6 +153,7 @@ with DevicesListener, RequiresStageConnection {
   void onStageSynchStateChanged(bool state) {
     super.onStageSynchStateChanged(state);
     debugPrint("[StageLedStripScreenState] stage synch state changed: $state");
+    setState(() {});
   }
 
 }
